@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+
+    <!-- 📱 IMPORTANTE: mobile friendly -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        html, body{
+            margin:0;
+            padding:0;
+            width:100%;
+            height:100%;
+            overflow:hidden;
+        }
+
+        #fondo {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            z-index: -1;
+        }
+
+        /* 💡 efecto click */
+        body:active {
+            transform: scale(0.99);
+            transition: transform 0.1s ease;
+        }
+
+        /* 💡 opcional: evita selección de texto */
+        body {
+            user-select: none;
+            -webkit-user-select: none;
+        }
+    </style>
+</head>
+
+<body>
+ 
+<img id="fondo" src="img/nuevo-inicio.png" alt="">
+
+<!-- 🔊 AUDIO DE INICIO -->
+<audio id="inicioAudio" src="audios/audio-inicio.mp3"></audio>
+
+<script>
+
+    const audioInicio = document.getElementById("inicioAudio");
+    let yaInicio = false;
+
+    document.body.addEventListener("click", async () => {
+
+        if (yaInicio) return;
+        yaInicio = true;
+
+        try {
+            audioInicio.currentTime = 0;
+            await audioInicio.play();
+
+            audioInicio.onended = () => {
+                window.location.href = "juego.html";
+            };
+
+        } catch (err) {
+            window.location.href = "juego.html";
+        }
+
+    });
+
+</script>
+
+</body>
+</html>
